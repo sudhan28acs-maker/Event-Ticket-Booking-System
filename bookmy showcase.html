@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Book My Showcase — Coimbatore</title>
+  <style>
+    :root{--brand:#ff3b3b;--muted:#6b7280;--card:#ffffff}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:#f7fafc;color:#111}
+    header{background:linear-gradient(90deg,#0ea5a5, #06b6d4);color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:44px;height:44px;border-radius:8px;background:white;color:var(--brand);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+    nav a{color:rgba(255,255,255,0.95);margin-left:16px;text-decoration:none;font-weight:600}
+    .container{max-width:1100px;margin:22px auto;padding:0 16px}
+
+    .hero{display:flex;gap:18px;align-items:center;justify-content:space-between}
+    .hero .left{flex:1}
+    .city-badge{background:#fff;padding:6px 10px;border-radius:999px;color:#0f172a;font-weight:700;display:inline-block}
+    .search{margin-top:12px;display:flex;gap:8px}
+    .search input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid #e5e7eb}
+    .tabs{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+    .tab{background:white;padding:8px 12px;border-radius:999px;border:1px solid #e6eef2;font-weight:600;cursor:pointer}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:20px}
+    .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(8,15,30,0.06);border:1px solid #eef2f7}
+    .card img{width:100%;height:150px;object-fit:cover;display:block}
+    .card .body{padding:12px}
+    .meta{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+    .title{font-weight:700;margin:8px 0 6px}
+    .cta{display:flex;gap:8px}
+    .btn{background:var(--brand);color:white;padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+    .ghost{background:transparent;border:1px solid #e2e8f0;color:#111;padding:6px 10px;border-radius:8px;cursor:pointer}
+
+    footer{margin-top:34px;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.5);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{background:white;border-radius:12px;max-width:520px;width:100%;padding:18px}
+    .field{margin-bottom:10px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type=number],input[type=text],select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef2}
+
+    /* confirmation view */
+    .confirm{display:none;padding:24px;background:white;border-radius:12px;max-width:700px;margin:20px auto;box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+
+    @media (max-width:700px){.hero{flex-direction:column;align-items:flex-start}.hero .left{width:100%}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="mark">B</div>
+      <div>
+        <div style="font-weight:800;letter-spacing:0.4px">Book My Showcase</div>
+        <div style="font-size:12px;opacity:0.9">Coimbatore — Events, Movies & More</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#movies">Movies</a>
+      <a href="#events">Events</a>
+      <a href="#plays">Plays</a>
+      <a href="#sports">Sports</a>
+      <a href="#activities">Activities</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="left">
+        <div class="city-badge">Coimbatore</div>
+        <h1 style="margin:10px 0 0">What's on in Coimbatore</h1>
+        <p style="margin:6px 0 0;color:var(--muted)">Movies, live events, sports and activities happening near you. Inspired by BookMyShow — this is a demo layout.</p>
+
+        <div class="search">
+          <input id="searchInput" placeholder="Search movies, events, venues..." />
+          <button class="btn" id="searchBtn">Search</button>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Categories">
+          <div class="tab" data-cat="movies">Movies</div>
+          <div class="tab" data-cat="events">Events</div>
+          <div class="tab" data-cat="plays">Plays</div>
+          <div class="tab" data-cat="sports">Sports</div>
+          <div class="tab" data-cat="activities">Activities</div>
+        </div>
+      </div>
+      <div style="width:320px">
+        <img src="https://images.unsplash.com/photo-1542204625-51b1b7d6d1fc?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="events" style="width:100%;border-radius:12px;display:block;height:170px;object-fit:cover"/>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="grid" id="cardGrid">
+        <!-- cards inserted by JS -->
+      </div>
+    </section>
+
+    <div class="confirm" id="confirmationView">
+      <h2>Booking Confirmed</h2>
+      <p id="confirmText"></p>
+      <button class="btn" id="backHome">Back to Home</button>
+    </div>
+
+    <footer>
+      This is a demo page inspired by BookMyShow. Content & images are placeholders for demonstration only.
+    </footer>
+  </main>
+
+  <!-- booking modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Book Tickets</h3>
+      <div class="field"><label>Event</label><input type="text" id="eventName" readonly /></div>
+      <div class="field"><label>Price per ticket (INR)</label><input type="number" id="price" readonly /></div>
+      <div class="field"><label>Number of tickets</label><input type="number" id="qty" min="1" value="1" /></div>
+      <div class="field"><label>Service fee</label><input type="number" id="fee" value="10" /></div>
+      <div class="field"><label>Total</label><div style="font-weight:800;margin-top:6px" id="totalAmount">₹0</div></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <button class="ghost" id="closeModal">Cancel</button>
+        <button class="btn" id="confirmBooking">Confirm & Pay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sample dataset (placeholder items; images are from unsplash)
+    const items = [
+      {id:1,type:'Movie',title:'KGF',venue:'Escape Cinemas',price:180,img:'https://miro.medium.com/v2/resize:fit:720/format:webp/1*XY-9pKHSByT6Wp4Gi-jO-g.jpeg'},
+      {id:2,type:'Event',title:'Pongal Utsav',venue:'VOC Grounds',price:250,img:'https://images.unsplash.com/photo-1506152983158-9b6f3c80f6d3?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:3,type:'Play',title:'Tere Ishk Mein',venue:'Theatre Hall A',price:300,img:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:4,type:'Sports',title:'Kabaddi Match',venue:'City Stadium',price:120,img:'https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:5,type:'Activity',title:'Pottery Workshop',venue:'Art Hub',price:499,img:'https://images.unsplash.com/photo-1515165562835-c1f1d9b6b262?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'}
+    ];
+
+    const grid = document.getElementById('cardGrid');
+    const modal = document.getElementById('modal');
+    const eventName = document.getElementById('eventName');
+    const priceInput = document.getElementById('price');
+    const qty = document.getElementById('qty');
+    const fee = document.getElementById('fee');
+    const totalAmount = document.getElementById('totalAmount');
+    const confirmText = document.getElementById('confirmText');
+    const confirmationView = document.getElementById('confirmationView');
+
+    function renderCards(list){
+      grid.innerHTML='';
+      list.forEach(it=>{
+        const el = document.createElement('div'); el.className='card';
+        el.innerHTML = `\n          <img src="${it.img}" alt="${it.title}"/>\n          <div class="body">\n            <div class="meta"><div>${it.type}</div><div>₹${it.price}</div></div>\n            <div class="title">${it.title}</div>\n            <div style="color:var(--muted);font-size:13px">${it.venue}</div>\n            <div class="cta" style="margin-top:10px">\n              <button class="btn" data-id="${it.id}">Book</button>\n              <button class="ghost" onclick=alert('Details for ${escapeHtml(it.title)}')>Details</button>\n            </div>\n          </div>\n        `;
+        grid.appendChild(el);
+      });
+
+      // attach book handlers
+      Array.from(document.querySelectorAll('.btn[data-id]')).forEach(b=>{
+        b.addEventListener('click',()=>openBooking(b.getAttribute('data-id')));
+      });
+    }
+
+    function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+    function openBooking(id){
+      const it = items.find(x=>x.id==id);
+      if(!it) return;
+      eventName.value = it.title + ' — ' + it.venue;
+      priceInput.value = it.price;
+      qty.value = 1;
+      fee.value = 10;
+      updateTotal();
+      modal.style.display='flex';
+    }
+
+    function updateTotal(){
+      const p = Number(priceInput.value||0);
+      const q = Number(qty.value||0);
+      const f = Number(fee.value||0);
+      const total = p*q + f;
+      totalAmount.textContent = '₹' + total.toFixed(0);
+      return total;
+    }
+
+    qty.addEventListener('input',updateTotal);
+    fee.addEventListener('input',updateTotal);
+
+    document.getElementById('closeModal').addEventListener('click',()=>modal.style.display='none');
+
+    document.getElementById('confirmBooking').addEventListener('click',()=>{
+      const total = updateTotal();
+      // simulate redirect to confirmation page by showing confirmation view
+      modal.style.display='none';
+      confirmationView.style.display = 'block';
+      const name = eventName.value.split(' — ')[0];
+      confirmText.innerHTML = `You booked <strong>${escapeHtml(name)}</strong> for <strong>${qty.value}</strong> ticket(s). Total paid: <strong>₹${total.toFixed(0)}</strong>. A confirmation e-ticket would be sent to your email (demo).`;
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    document.getElementById('backHome').addEventListener('click',()=>{
+      confirmationView.style.display='none';
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    // search & tabs
+    document.getElementById('searchBtn').addEventListener('click',()=>{
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = items.filter(it=>it.title.toLowerCase().includes(q)||it.venue.toLowerCase().includes(q));
+      renderCards(filtered);
+    });
+
+    Array.from(document.querySelectorAll('.tab')).forEach(t=>{
+      t.addEventListener('click',()=>{
+        const cat = t.getAttribute('data-cat');
+        const filtered = items.filter(it=>it.type.toLowerCase()===cat || (cat==='movies' && it.type.toLowerCase()==='movie'));
+        renderCards(filtered.length?filtered:items);
+      });
+    });
+
+    // initial render
+    renderCards(items);
+
+    // accessibility: close modal on ESC
+    document.addEventListener('keydown',e=>{if(e.key==='Escape') modal.style.display='none'});
+  </script>
+</body>
+</html>

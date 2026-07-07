@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmation</title>
+    <link rel="stylesheet" href="1style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Booking Confirmed </h1>
+    <p id="details"></p>
+</div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+
+    const name = urlParams.get("name");
+    const type = urlParams.get("type");
+    const qty = urlParams.get("qty");
+    const amount = urlParams.get("amount");
+
+    document.getElementById("details").innerHTML =
+        `<strong>${name}</strong>, your booking for 
+         <strong>${type}</strong> (${qty} ticket(s)) is successful!<br><br>
+         Total Amount Paid: <strong>₹${amount}</strong>`;
+</script>
+
+</body>
+</html>

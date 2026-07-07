@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BookMyShowcase - Event Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>BookMyShowcase - Event Ticket Booking</h2>
+
+    <form action="confirm.html" onsubmit="return saveData()">
+        <label>Name:</label>
+        <input type="text" id="name" required>
+
+        <label>Select Event:</label>
+        <select id="event" onchange="calculateCost()">
+            <option value="">-- Choose Event --</option>
+            <option value="100">Music Concert - ₹100</option>
+            <option value="150">Tech Conference - ₹150</option>
+            <option value="200">Stand-up Comedy - ₹200</option>
+        </select>
+
+        <label>Number of Tickets:</label>
+        <input type="number" id="tickets" min="1" value="1" onchange="calculateCost()">
+
+        <h3 id="total">Total Cost: ₹0</h3>
+
+        <button type="submit">Book Now</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

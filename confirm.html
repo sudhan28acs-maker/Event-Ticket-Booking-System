@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2> Booking Confirmed!</h2>
+
+    <div class="receipt" id="receipt">
+        <div class="receipt-header">
+            <h3>Your Ticket Receipt</h3>
+            <div class="meta">
+                <div><strong>Ref:</strong> <span id="cref"></span></div>
+                <div><strong>Date:</strong> <span id="cdate"></span></div>
+            </div>
+        </div>
+
+        <div class="receipt-body">
+            <p><strong>Name:</strong> <span id="cname"></span></p>
+            <p><strong>Event:</strong> <span id="cevent"></span></p>
+            <p><strong>Total Tickets:</strong> <span id="ctickets"></span></p>
+            <p><strong>Total Cost:</strong> ₹<span id="ccost"></span></p>
+        </div>
+
+        <div class="receipt-actions">
+            <button id="printBtn" class="btn">Print Receipt</button>
+            <button id="downloadBtn" class="btn">Download JSON</button>
+            <a href="Html.html" class="btn">Book Another Ticket</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // populate receipt fields from localStorage; add fallback handling
+    const name = localStorage.getItem("name") || "-";
+    const eventName = localStorage.getItem("eventName") || "-";
+    const tickets = localStorage.getItem("tickets") || "-";
+    const cost = localStorage.getItem("cost") || "-";
+    const bookingRef = localStorage.getItem("bookingRef") || ('BMS' + Date.now().toString(36).toUpperCase().slice(-8));
+    const bookingDate = localStorage.getItem("bookingDate") || new Date().toISOString();
+
+    document.getElementById("cname").textContent = name;
+    document.getElementById("cevent").textContent = eventName;
+    document.getElementById("ctickets").textContent = tickets;
+    document.getElementById("ccost").textContent = cost;
+    document.getElementById("cref").textContent = bookingRef;
+    document.getElementById("cdate").textContent = new Date(bookingDate).toLocaleString();
+
+    // Print and download handlers
+    document.getElementById('printBtn').addEventListener('click', function () {
+        window.print();
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', function () {
+        const data = { bookingRef, bookingDate, name, eventName, tickets, cost };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `receipt-${bookingRef}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+    });
+</script>
+
+</body>
+</html>
